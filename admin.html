@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Dashboard | The Keys of Secret</title>
+<style>
+:root{color-scheme:dark;--bg:#2b1a23;--panel:#3a2430;--panel2:#462d3a;--line:rgba(181,127,156,.45);--tx:#F6F1DE;--mut:#C9BBAA;--acc:#D4C9B5;--ok:#7FE0A8;--err:#FF9C9C;--warn:#FFD27A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;height:100vh;display:grid;grid-template-columns:minmax(340px,430px) 1fr;overflow:hidden}
+aside{display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--panel);min-height:0}
+.top{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0 0 2px}.sub{color:var(--mut);font-size:12.5px;margin:0}
+.scroll{overflow-y:auto;flex:1;padding:6px 18px 24px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:650;font-size:15px;padding:10px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--mut);font-size:18px}details[open] summary::after{content:"−"}
+.f{display:grid;gap:5px;margin:0 0 14px}
+.f>label,.lab{font-size:12.5px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.hint{font-size:12px;color:var(--mut);opacity:.85;margin:0}
+input,select,textarea{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:9px;padding:8px 10px;color:var(--tx);font:inherit;width:100%;min-width:0}
+textarea{resize:vertical;min-height:58px}
+input[type=color]{width:44px;height:36px;padding:2px;flex:none;cursor:pointer}
+input[type=range]{padding:0}
+.row{display:flex;gap:8px;align-items:center}
+button,.btn{background:var(--acc);color:#3a2430;border:0;border-radius:9px;padding:9px 14px;font:650 14px system-ui,sans-serif;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button:disabled{opacity:.5;cursor:default}
+.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}
+.sm{padding:5px 10px;font-size:12.5px}
+.reset{background:none;border:0;color:var(--mut);padding:0 2px;font-size:12px;text-decoration:underline;cursor:pointer;visibility:hidden}
+.changed .reset{visibility:visible}
+.thumb{width:56px;height:56px;border-radius:8px;border:1px solid var(--line);background:#0003 center/contain no-repeat;flex:none}
+.file input{display:none}
+.tg{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:14px;color:var(--tx)}
+.tg input{width:auto;transform:scale(1.3)}
+.days{display:grid;gap:6px;margin:8px 0}
+.days .d{display:grid;grid-template-columns:1fr 120px auto;gap:8px;align-items:center;background:rgba(255,255,255,.05);border-radius:9px;padding:6px 8px}
+.foot{border-top:1px solid var(--line);padding:12px 18px;display:grid;gap:8px;background:var(--panel2)}
+.foot .row{flex-wrap:wrap}
+#status{min-height:20px;font-size:13px}
+.ok{color:var(--ok)}.err{color:var(--err)}.warn{color:var(--warn)}
+.banner{margin:10px 0 0;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.5}
+.banner.err{background:rgba(255,120,120,.12);border:1px solid rgba(255,140,140,.5);color:#FFD6D6}
+.banner.ok{background:rgba(127,224,168,.1);border:1px solid rgba(127,224,168,.4);color:#D7F7E5}
+.banner code{background:#0004;padding:1px 5px;border-radius:5px;word-break:break-all}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.bar b{font-size:13px;color:var(--mut);font-weight:600}
+.pv{flex:1;padding:16px;display:grid;place-items:center;min-height:0}
+.frame{width:100%;aspect-ratio:1920/810;max-height:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px #0006}
+.frame.tv{aspect-ratio:16/9}.frame.phone{aspect-ratio:9/16;width:auto;height:100%}
+iframe{width:100%;height:100%;border:0;display:block;background:#2b1a23}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-right:6px}
+@media (max-width:860px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;overflow:auto}main{order:-1}.pv{padding:8px}aside{min-height:70vh}.scroll{overflow:visible}}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style></head>
+<body>
+<aside>
+  <div class="top">
+    <h1>Dashboard: The Keys of Secret</h1>
+    <p class="sub">Ubah apa saja di bawah, lihat hasilnya langsung di kanan, lalu klik <b>Simpan</b>.</p>
+    <div id="conn"></div>
+    <div class="row" style="margin-top:10px">
+      <input id="pin" type="password" placeholder="PIN admin" autocomplete="current-password">
+      <button class="ghost" id="checkPin">Cek PIN</button>
+    </div>
+  </div>
+  <div class="scroll" id="form">
+    <details open id="dataSec">
+      <summary>Angka per bulan</summary>
+      <p class="hint">Isi bulan dan jumlah orang yang join, klik Tambah. Angka yang sudah ada bisa langsung diganti di daftar.</p>
+      <div class="row" style="margin-top:8px">
+        <input type="month" id="newMonth" aria-label="Bulan">
+        <input type="number" id="newCount" min="0" inputmode="numeric" placeholder="Jumlah" aria-label="Jumlah orang" style="max-width:120px">
+        <button id="addDay">Tambah</button>
+      </div>
+      <div class="days" id="days"></div>
+    </details>
+  </div>
+  <div class="foot">
+    <div id="status" role="status"></div>
+    <div class="row">
+      <button id="save">Simpan</button>
+      <button class="ghost" id="revert" title="Kembali ke versi yang terakhir disimpan">Batalkan perubahan</button>
+      <button class="ghost sm" id="factory" title="Semua warna, font, gambar & teks kembali ke desain awal (angka tidak ikut)">Desain awal</button>
+    </div>
+    <div class="row">
+      <button class="ghost sm" id="dlJson" title="Cara manual tanpa Apps Script">Unduh data.json</button>
+      <label class="btn ghost sm file">Buka data.json<input type="file" id="upJson" accept=".json,application/json"></label>
+    </div>
+  </div>
+</aside>
+<main>
+  <div class="bar">
+    <b>Preview langsung (belum tersimpan sampai klik Simpan)</b>
+    <div class="row">
+      <button class="ghost sm" data-size="">Layar lebar</button>
+      <button class="ghost sm" data-size="tv">TV 16:9</button>
+      <button class="ghost sm" data-size="phone">HP</button>
+      <a class="btn ghost sm" href="./" target="_blank" rel="noopener">Buka halaman publik ↗</a>
+    </div>
+  </div>
+  <div class="pv"><div class="frame" id="frame"><iframe id="preview" src="index.html?preview=1" title="Preview halaman"></iframe></div></div>
+</main>
+
+<datalist id="fonts">
+  <option>Sora</option><option>Plus Jakarta Sans</option><option>Cinzel</option><option>Playfair Display</option>
+  <option>Cormorant Garamond</option><option>Bodoni Moda</option><option>DM Serif Display</option><option>Libre Baskerville</option>
+  <option>Montserrat</option><option>Poppins</option><option>Inter</option><option>Jost</option><option>Manrope</option>
+  <option>Outfit</option><option>Urbanist</option><option>Lora</option><option>Marcellus</option><option>Italiana</option>
+  <option>Great Vibes</option><option>Parisienne</option><option>Bebas Neue</option><option>Oswald</option>
+</datalist>
+
+<script src="config.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var SCHEMA = window.KOS_SCHEMA, DEF = window.KOS_DEFAULTS;
+  var RAW = String((window.KOS_CONFIG || {}).scriptUrl || "").trim();
+  var URL_OK = /^https:\/\/script\.google(usercontent)?\.com\/.+\/exec$/.test(RAW) && !/[…\s]|\.\.\./.test(RAW);
+  var URL_ = URL_OK ? RAW : "";
+  var theme = {}, days = {}, saved = { theme: {}, days: {} }, frameReady = false;
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function status(html, cls) { var el = $("#status"); el.className = cls || ""; el.innerHTML = html; }
+
+  /* ---------- status link Apps Script ---------- */
+  function connBanner(html, cls) { $("#conn").innerHTML = '<div class="banner ' + cls + '">' + html + "</div>"; }
+  if (!RAW) connBanner("<b>Belum tersambung ke Apps Script.</b> Kamu bisa coba-coba di sini, tapi tombol Simpan belum berfungsi. Tempel link Apps Script ke <code>config.js</code> (lihat Panduan langkah B). Sementara itu bisa pakai <b>Unduh data.json</b>.", "err");
+  else if (!URL_OK) connBanner("<b>Link di config.js salah.</b> Yang terbaca sekarang:<br><code>" + esc(RAW) + "</code><br>Link yang benar diawali <code>https://script.google.com/macros/s/</code> dan diakhiri <code>/exec</code>, tanpa titik-titik (…) dan tanpa spasi.", "err");
+
+  /* ---------- formulir dari daftar pengaturan ---------- */
+  function field(it) {
+    var id = "f_" + it.key, h = "", hint = it.hint ? '<p class="hint">' + esc(it.hint) + "</p>" : "";
+    var lab = '<label for="' + id + '"><span>' + esc(it.label) + '</span><button type="button" class="reset" data-reset="' + it.key + '">kembalikan</button></label>';
+    if (it.type === "toggle") {
+      return '<div class="f" data-f="' + it.key + '"><label class="tg" for="' + id + '"><span>' + esc(it.label) + '</span><input type="checkbox" id="' + id + '" data-key="' + it.key + '"></label></div>';
+    }
+    if (it.type === "text") h = '<input id="' + id + '" data-key="' + it.key + '">';
+    if (it.type === "textarea") h = '<textarea id="' + id + '" data-key="' + it.key + '"></textarea>';
+    if (it.type === "number") h = '<input type="number" id="' + id + '" data-key="' + it.key + '" min="' + it.min + '" max="' + it.max + '">';
+    if (it.type === "font") h = '<input id="' + id + '" data-key="' + it.key + '" list="fonts" placeholder="Nama font dari fonts.google.com">';
+    if (it.type === "select") h = '<select id="' + id + '" data-key="' + it.key + '">' + it.options.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + "</option>"; }).join("") + "</select>";
+    if (it.type === "range") h = '<div class="row"><input type="range" id="' + id + '" data-key="' + it.key + '" min="' + it.min + '" max="' + it.max + '"><span data-out="' + it.key + '" style="width:40px;text-align:right"></span></div>';
+    if (it.type === "color") h = '<div class="row"><input type="color" data-pick="' + it.key + '" aria-label="Pilih warna"><input id="' + id + '" data-key="' + it.key + '" placeholder="#RRGGBB" maxlength="7" style="font-family:ui-monospace,monospace"></div>';
+    if (it.type === "image") h = '<div class="row"><div class="thumb" data-thumb="' + it.key + '"></div><div style="display:grid;gap:6px;flex:1;min-width:0">' +
+      '<input id="' + id + '" data-key="' + it.key + '" placeholder="Link gambar (atau klik Upload). none = tanpa gambar">' +
+      '<div class="row"><label class="btn sm file">Upload gambar<input type="file" accept="image/*" data-upload="' + it.key + '"></label>' +
+      '<button type="button" class="ghost sm" data-clear="' + it.key + '">Kosongkan</button></div></div></div>';
+    return '<div class="f" data-f="' + it.key + '">' + lab + h + hint + "</div>";
+  }
+  var html = SCHEMA.map(function (g) {
+    return "<details><summary>" + esc(g.group) + "</summary>" +
+      (g.group === "Font" ? '<p class="hint" style="margin-bottom:10px">Ketik nama font apa saja dari <a href="https://fonts.google.com" target="_blank" rel="noopener" style="color:var(--acc)">fonts.google.com</a> (persis seperti tulisannya), atau pilih dari daftar. Font sendiri: upload file .woff2 ke folder <code>fonts/</code> di GitHub lalu tulis <code>fonts/NamaFont.woff2</code>.</p>' : "") +
+      g.items.map(field).join("") + "</details>";
+  }).join("");
+  $("#form").insertAdjacentHTML("beforeend", html);
+
+  /* ---------- isi formulir & baca formulir ---------- */
+  function v(k) { var x = theme[k]; return x != null && String(x) !== "" ? String(x) : String(DEF[k]); }
+  function fill() {
+    $$("[data-key]").forEach(function (el) {
+      var k = el.dataset.key, x = v(k);
+      if (el.type === "checkbox") el.checked = !/^(0|no|false|off)$/i.test(x);
+      else if (el.dataset.key && el.type !== "file") el.value = x;
+    });
+    $$("[data-pick]").forEach(function (el) { var x = v(el.dataset.pick); if (/^#[0-9a-f]{6}$/i.test(x)) el.value = x; });
+    $$("[data-out]").forEach(function (el) { el.textContent = v(el.dataset.out) + "%"; });
+    $$("[data-thumb]").forEach(thumb);
+    marks(); renderDays();
+  }
+  function thumb(el) {
+    var u = v(el.dataset.thumb); if (u.toLowerCase() === "none") u = "";
+    var m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/);
+    if (m) u = "https://lh3.googleusercontent.com/d/" + m[1];
+    el.style.backgroundImage = u ? 'url("' + u.replace(/"/g, "") + '")' : "none";
+  }
+  function readForm() {
+    $$("[data-key]").forEach(function (el) {
+      var k = el.dataset.key, x = el.type === "checkbox" ? (el.checked ? "1" : "0") : String(el.value).trim();
+      if (el.dataset.key && DEF[k] != null && x === String(DEF[k])) delete theme[k];   // sama dengan desain awal → tidak perlu disimpan
+      else if (x === "" && el.closest('[data-f]') && !/^img_|favicon/.test(k)) delete theme[k];
+      else theme[k] = x;
+    });
+  }
+  function marks() {
+    $$("[data-f]").forEach(function (f) { var k = f.dataset.f; f.classList.toggle("changed", theme[k] != null && String(theme[k]) !== String(DEF[k])); });
+  }
+  function clean(t) { var o = {}; Object.keys(t).forEach(function (k) { if (DEF[k] !== undefined && String(t[k]) !== String(DEF[k])) o[k] = String(t[k]); }); return o; }
+  function dirty() { return JSON.stringify([clean(theme), days]) !== JSON.stringify([clean(saved.theme), saved.days]); }
+  function changed() {
+    marks(); push();
+    if (dirty()) status('<span class="dot"></span>Ada perubahan yang belum disimpan.', "warn");
+    else status("Semua perubahan sudah tersimpan.", "ok");
+  }
+
+  /* ---------- preview ---------- */
+  var pv = $("#preview");
+  function push() { if (frameReady) pv.contentWindow.postMessage({ type: "kos-preview", theme: clean(theme), days: days }, "*"); }
+  addEventListener("message", function (e) { if (e.source === pv.contentWindow && e.data && e.data.type === "kos-ready") { frameReady = true; push(); } });
+  $$("[data-size]").forEach(function (b) { b.onclick = function () { $("#frame").className = "frame " + b.dataset.size; }; });
+
+  /* ---------- input ---------- */
+  $("#form").addEventListener("input", function (e) {
+    var t = e.target;
+    if (t.dataset.pick) { var tx = $('[data-key="' + t.dataset.pick + '"]'); tx.value = t.value.toUpperCase(); }
+    if (t.dataset.key && t.type === "range") $('[data-out="' + t.dataset.key + '"]').textContent = t.value + "%";
+    if (t.dataset.key && $('[data-pick="' + t.dataset.key + '"]') && /^#[0-9a-f]{6}$/i.test(t.value)) $('[data-pick="' + t.dataset.key + '"]').value = t.value;
+    if (t.dataset.key || t.dataset.pick) { readForm(); var th = $('[data-thumb="' + (t.dataset.key || "") + '"]'); if (th) thumb(th); changed(); }
+  });
+  $("#form").addEventListener("change", function (e) { if (e.target.type === "checkbox") { readForm(); changed(); } });
+  $("#form").addEventListener("click", function (e) {
+    var r = e.target.closest("[data-reset]"), c = e.target.closest("[data-clear]");
+    if (r) { e.preventDefault(); delete theme[r.dataset.reset]; fill(); changed(); }
+    if (c) { var ck = c.dataset.clear; if (DEF[ck] === "") delete theme[ck]; else theme[ck] = "none"; fill(); changed(); }
+  });
+
+  /* ---------- angka per bulan ---------- */
+  function monthLabel(k) { var p = k.split("-").map(Number); return new Date(p[0], p[1] - 1, 1).toLocaleDateString("id-ID", { month: "long", year: "numeric" }); }
+  function renderDays() {
+    var ks = Object.keys(days).sort().reverse();
+    $("#days").innerHTML = ks.length ? ks.map(function (k) {
+      return '<div class="d"><span>' + esc(monthLabel(k)) + '</span><input type="number" min="0" value="' + esc(days[k]) + '" data-day="' + esc(k) + '" aria-label="Jumlah ' + esc(monthLabel(k)) + '"><button class="ghost sm" data-delday="' + esc(k) + '">Hapus</button></div>';
+    }).join("") : '<p class="hint">Belum ada angka.</p>';
+  }
+  var now = new Date(); $("#newMonth").value = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+  $("#addDay").onclick = function () {
+    var m = $("#newMonth").value, n = $("#newCount").value;
+    if (!/^\d{4}-\d{2}$/.test(m) || n === "" || isNaN(+n)) { status("Isi bulan dan jumlah orang dulu.", "err"); return; }
+    days[m] = Math.max(0, Math.floor(+n)); $("#newCount").value = ""; renderDays(); changed();
+  };
+  $("#days").addEventListener("input", function (e) { var k = e.target.dataset.day; if (k) { days[k] = Math.max(0, Math.floor(+e.target.value || 0)); changed(); } });
+  $("#days").addEventListener("click", function (e) { var k = e.target.dataset && e.target.dataset.delday; if (k) { delete days[k]; renderDays(); changed(); } });
+
+  /* ---------- komunikasi ke Apps Script ---------- */
+  var jn = 0;
+  function jsonp(params) {
+    return new Promise(function (res, rej) {
+      if (!URL_) return rej(new Error("Link Apps Script di config.js belum diisi / salah"));
+      var name = "__kosA" + (++jn) + "_" + Date.now(), s = document.createElement("script");
+      var q = Object.keys(params).map(function (k) { return k + "=" + encodeURIComponent(params[k]); }).join("&");
+      var t = setTimeout(function () { done(); rej(new Error("Apps Script tidak menjawab (20 detik). Cek internet, atau buka link Apps Script + ?test=1 di tab baru.")); }, 20000);
+      function done() { clearTimeout(t); try { delete window[name]; } catch (x) { window[name] = undefined; } s.remove(); }
+      window[name] = function (j) { done(); res(j); };
+      s.onerror = function () { done(); rej(new Error("Link Apps Script tidak bisa dibuka. Pastikan saat deploy dipilih 'Yang memiliki akses: Siapa saja'.")); };
+      s.src = URL_ + "?" + q + "&_=" + Date.now() + "&callback=" + name;
+      document.head.appendChild(s);
+    });
+  }
+  function must(j) { if (!j || !j.ok) throw new Error((j && j.error) || "Gagal"); return j; }
+  function pin() { var p = $("#pin").value.trim(); try { sessionStorage.setItem("kos-pin", p); } catch (e) {} return p; }
+  try { $("#pin").value = sessionStorage.getItem("kos-pin") || ""; } catch (e) {}
+
+  function load() {
+    if (!URL_) { fill(); status("Mode coba-coba: perubahan hanya tampil di preview.", "warn"); return; }
+    status("Memuat pengaturan…");
+    jsonp({}).then(function (j) {
+      must(j);
+      theme = clean(j.theme || {}); days = j.days || {};
+      saved = { theme: clean(theme), days: JSON.parse(JSON.stringify(days)) };
+      fill(); push();
+      connBanner("Tersambung ke Google Sheet." + (j.updatedAt ? " Terakhir disimpan: " + new Date(j.updatedAt).toLocaleString("id-ID") + "." : ""), "ok");
+      status("Siap. Isi PIN, ubah yang perlu, lalu klik Simpan.");
+    }).catch(function (e) { fill(); connBanner("<b>Gagal membaca Apps Script.</b> " + esc(e.message), "err"); status(""); });
+  }
+
+  $("#checkPin").onclick = function () {
+    if (!pin()) return status("Isi PIN dulu.", "err");
+    status("Mengecek PIN…");
+    jsonp({ action: "check", pin: pin() }).then(must).then(function () { status("PIN benar. Kamu bisa menyimpan.", "ok"); })
+      .catch(function (e) { status(esc(e.message), "err"); });
+  };
+
+  $("#save").onclick = function () {
+    if (!URL_) return status("Belum bisa menyimpan: link Apps Script di config.js belum benar. Pakai <b>Unduh data.json</b> untuk cara manual.", "err");
+    if (!pin()) return status("Isi PIN admin di atas dulu.", "err");
+    readForm();
+    var params = { action: "save", pin: pin(), theme: JSON.stringify(clean(theme)), days: JSON.stringify(days) };
+    var len = Object.keys(params).reduce(function (a, k) { return a + encodeURIComponent(params[k]).length; }, 0);
+    if (len > 7500) return status("Terlalu banyak teks untuk disimpan sekaligus. Persingkat teks/link gambar yang sangat panjang.", "err");
+    var b = $("#save"); b.disabled = true; status("Menyimpan…");
+    jsonp(params).then(must).then(function (j) {
+      theme = clean(j.theme || {}); days = j.days || {};
+      saved = { theme: clean(theme), days: JSON.parse(JSON.stringify(days)) };
+      fill(); push();
+      status("Tersimpan ✓ Halaman publik berubah dalam ±1 menit (atau langsung saat di-refresh).", "ok");
+    }).catch(function (e) { status("Gagal menyimpan: " + esc(e.message), "err"); })
+      .then(function () { b.disabled = false; });
+  };
+  $("#revert").onclick = function () { theme = clean(saved.theme); days = JSON.parse(JSON.stringify(saved.days)); fill(); changed(); };
+  $("#factory").onclick = function () { theme = {}; fill(); changed(); status('<span class="dot"></span>Kembali ke desain awal (angka tidak berubah). Klik Simpan untuk menerapkan.', "warn"); };
+
+  /* ---------- cara manual: data.json ---------- */
+  $("#dlJson").onclick = function () {
+    readForm();
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ theme: clean(theme), days: days }, null, 2) + "\n"], { type: "application/json" }));
+    a.download = "data.json"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+    status("data.json diunduh. Upload ke GitHub menggantikan data.json lama (hanya dipakai kalau config.js kosong).", "ok");
+  };
+  $("#upJson").onchange = function (e) {
+    var f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    f.text().then(function (t) { var j = JSON.parse(t); theme = clean(j.theme || {}); days = j.days || {}; fill(); changed(); })
+      .catch(function () { status("File itu bukan data.json yang valid.", "err"); });
+  };
+
+  /* ---------- upload gambar ---------- */
+  function prepare(file) {
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return Promise.resolve(file);
+    return new Promise(function (res) {
+      var img = new Image(), u = URL.createObjectURL(file);
+      img.onload = function () {
+        URL.revokeObjectURL(u);
+        var max = 2000, w = img.naturalWidth, h = img.naturalHeight;
+        if (w <= max && h <= max && file.size < 1.5e6) return res(file);
+        var s = Math.min(1, max / Math.max(w, h)), c = document.createElement("canvas");
+        c.width = Math.round(w * s); c.height = Math.round(h * s);
+        var x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function (b) { res(b && b.size < file.size ? b : file); }, file.type === "image/jpeg" ? "image/jpeg" : "image/webp", .9);
+      };
+      img.onerror = function () { URL.revokeObjectURL(u); res(file); };
+      img.src = u;
+    });
+  }
+  function b64(blob) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(",")[1]); }; r.onerror = rej; r.readAsDataURL(blob); }); }
+  function uploadPost(name, type, data) {
+    return fetch(URL_, { method: "POST", body: JSON.stringify({ action: "upload", pin: pin(), name: name, mimeType: type, data: data }) })
+      .then(function (r) { return r.json(); }).then(must);
+  }
+  function uploadChunks(name, type, data) {
+    var size = 5000, n = Math.ceil(data.length / size), id = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), done = 0, next = 0;
+    function send(i, last) {
+      var p = { action: "chunk", pin: pin(), id: id, i: i, n: n, data: data.slice(i * size, (i + 1) * size) };
+      if (last) { p.name = name; p.mimeType = type; }
+      return jsonp(p).then(must).then(function (j) { done++; status("Mengupload… " + Math.round(done / n * 100) + "%"); return j; });
+    }
+    function worker() { if (next >= n - 1) return Promise.resolve(); var i = next++; return send(i).then(worker); }
+    status("Mengupload… 0%");
+    return Promise.all([worker(), worker(), worker(), worker()]).then(function () { return send(n - 1, true); });   // 4 potongan sekaligus, potongan terakhir paling akhir
+  }
+  $("#form").addEventListener("change", function (e) {
+    var key = e.target.dataset.upload, file = e.target.files && e.target.files[0];
+    if (!key || !file) return;
+    e.target.value = "";
+    if (!URL_) return status("Upload gambar butuh link Apps Script di config.js. Atau upload gambar ke folder assets/ di GitHub lalu tulis misalnya <code>assets/nama.png</code> di kolom link.", "err");
+    if (!pin()) return status("Isi PIN admin dulu sebelum upload.", "err");
+    status("Menyiapkan " + esc(file.name) + "…");
+    prepare(file).then(function (blob) {
+      return b64(blob).then(function (data) {
+        var type = blob.type || file.type;
+        return uploadPost(file.name, type, data).catch(function (err) {
+          if (/PIN/.test(err.message)) throw err;
+          return uploadChunks(file.name, type, data);          // POST diblokir → kirim bertahap
+        });
+      });
+    }).then(function (j) {
+      theme[key] = j.url; fill(); changed();
+      status('<span class="dot"></span>Gambar terupload. Klik <b>Simpan</b> untuk menerapkan.', "warn");
+    }).catch(function (err) { status("Upload gagal: " + esc(err.message), "err"); });
+  });
+
+  addEventListener("beforeunload", function (e) { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
+  load();
+})();
+</script>
+</body></html>

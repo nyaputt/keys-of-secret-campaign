@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Keys of Secret | Klamby</title>
+<link rel="icon" id="favicon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Semua warna, font, ukuran & gambar diatur lewat variabel di bawah.
+   Nilainya bisa diganti dari admin.html (dashboard), tidak perlu edit file ini. */
+:root{
+  --b1:#533542;--b2:#7B4E62;--outer:#2b1a23;
+  --gold:#D4C9B5;--cream:#F6F1DE;--shine:#FFFDF4;--rose:#B88099;
+  --line:rgba(181,127,156,.6);--card:rgba(60,30,45,.3);--note:#FFFFFF;
+  --key1:#FFFDF4;--key2:#F6F1DE;--key3:#E4DAC4;--keyshade:#A8987C;
+  --glow-rose:rgba(184,128,153,.25);--glow-rose2:rgba(184,128,153,.35);--glow-cream:rgba(246,241,222,.6);
+  --font-brand:"Sora",system-ui,sans-serif;--font-title:"Sora",system-ui,sans-serif;
+  --font-number:"Sora",system-ui,sans-serif;--font-body:"Plus Jakarta Sans",system-ui,sans-serif;
+  --size-brand:34px;--size-title:66px;--size-board:38px;--size-key:230px;--size-label:16px;
+  --fl:url("assets/floral.webp");--bg-image:none;
+  --s:1;--nf:170px;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--outer)}
+body{color:var(--cream);font:16px/1.55 var(--font-body)}
+/* Kanvas tetap 1920x810, otomatis diskalakan agar pas di layar */
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:810px;overflow:hidden;transform:translate(-50%,-50%) scale(var(--s));transform-origin:center center;background:var(--bg-image) center/cover no-repeat,radial-gradient(120% 90% at 50% 0%,var(--b2),var(--b1) 70%)}
+.fc{position:absolute;top:0;bottom:0;width:292px;overflow:hidden;pointer-events:none;z-index:0}
+.fc.l{left:0;transform:scaleX(-1)}.fc.r{right:0}
+.fc i{display:block;width:100%;aspect-ratio:var(--fl-ratio,900/2493);background:var(--fl) center/100% 100% no-repeat}
+.fc i:nth-child(even){transform:scaleY(-1)}
+.w{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:470px 1fr;column-gap:56px;align-items:center;padding:0 330px;text-align:center}
+.hd{display:flex;flex-direction:column;align-items:center}
+.brand{font:600 var(--size-brand) var(--font-brand);letter-spacing:.4em;padding-left:.4em;text-shadow:0 0 18px var(--glow-rose2);color:var(--gold)}
+.brand-logo{display:none;max-width:360px;height:calc(var(--size-brand) * 1.6);object-fit:contain}
+.has-logo .brand{display:none}.has-logo .brand-logo{display:block}
+h1{font:700 var(--size-title)/1.05 var(--font-title);letter-spacing:-.02em;margin:26px 0 0;color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(105deg,var(--gold) 0%,var(--gold) 36%,var(--shine) 50%,var(--gold) 64%,var(--gold) 100%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:sweep 6s ease-in-out infinite,glow 3.5s ease-in-out infinite}
+@keyframes sweep{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 6px var(--glow-rose))}50%{filter:drop-shadow(0 0 20px var(--glow-cream))}}
+h1 em{font-style:normal}
+.kw{position:relative;width:fit-content;margin:22px auto 30px}
+.kw::after{content:"";position:absolute;left:50%;bottom:-26px;width:110px;height:16px;margin-left:-55px;background:radial-gradient(closest-side,rgba(20,6,14,.5),transparent);animation:shd 6s ease-in-out infinite}
+.key{display:block;height:var(--size-key);width:auto;aspect-ratio:295/667;overflow:visible;filter:drop-shadow(0 10px 12px rgba(25,8,18,.4));animation:float 6s ease-in-out infinite}
+img.key{aspect-ratio:auto;max-width:420px;object-fit:contain;display:none}
+.has-keyimg svg.key{display:none}.has-keyimg img.key{display:block}
+@keyframes float{0%,100%{transform:translateY(0) rotate(12deg)}50%{transform:translateY(-14px) rotate(17deg)}}
+@keyframes shd{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.65);opacity:.5}}
+.main{display:flex;flex-direction:column;justify-content:center;min-width:0;max-height:760px}
+.board{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 28px 18px}
+.bh{display:flex;justify-content:center;text-align:center;margin-bottom:6px}
+.bh h2{font:600 var(--size-board)/1.15 var(--font-title);letter-spacing:.01em;margin:0;color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(100deg,var(--gold) 0%,var(--cream) 24%,var(--shine) 38%,var(--gold) 52%,var(--cream) 70%,var(--gold) 100%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;animation:royal 6s linear infinite}
+.nums{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 56px;padding:22px 0 10px;border-top:1px solid var(--line);margin-top:14px;max-height:470px;overflow-y:auto}
+.n{text-align:center;min-width:0}
+.n .cr{width:52px;height:38px;display:block;margin:0 auto 4px;color:var(--gold);filter:drop-shadow(0 0 6px var(--glow-cream))}
+.n b{display:block;font:700 var(--nf)/1.05 var(--font-number);letter-spacing:-.02em;color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(100deg,var(--rose) 0%,var(--gold) 24%,var(--cream) 38%,var(--shine) 50%,var(--gold) 64%,var(--rose) 82%,var(--rose) 100%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;animation:royal 5s linear infinite,glow 3.5s ease-in-out infinite}
+@keyframes royal{to{background-position:200% 0}}
+.n span{display:block;margin-top:6px;font:500 var(--size-label) var(--font-number);letter-spacing:.2em;color:var(--gold)}
+.note{margin:14px auto 0;color:var(--note);font-style:italic;font-size:14px;max-width:640px;text-align:center;font-family:var(--font-body)}
+.empty{margin:auto;color:var(--gold);padding:30px 0;font-family:var(--font-body)}
+/* Saklar tampil/sembunyi dari dashboard */
+.no-floral .fc,.no-key .kw,.no-crown .n .cr,.no-note .note,.no-brand .brand,.no-brand .brand-logo,.no-title h1{display:none!important}
+.no-anim *,.no-anim *::after{animation:none!important}
+.no-anim h1,.no-anim .bh h2,.no-anim .n b{background-position:50% 0}
+@media (prefers-reduced-motion:reduce){.n b,.bh h2{animation:none}.key,.kw::after{animation:none}h1,.key{animation:none}h1{background:none;color:var(--cream);-webkit-text-fill-color:var(--cream)}}
+</style>
+</head><body>
+<div class="stage" id="stage">
+<div class="fc l" aria-hidden="true"></div><div class="fc r" aria-hidden="true"></div>
+<div class="w">
+<div class="hd">
+<div class="brand" data-text="brand">KLAMBY</div>
+<img class="brand-logo" id="brandLogo" alt="Klamby">
+<div class="kw"><svg class="key" id="keySvg" style="overflow:visible" viewBox="0 0 295 667" role="img" aria-label="Kunci emas The Keys of Secret"><defs><linearGradient id="kg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="295" y2="667"><stop offset="0" style="stop-color:var(--key1)"/><stop offset=".5" style="stop-color:var(--key2)"/><stop offset="1" style="stop-color:var(--key3)"/></linearGradient></defs><path fill="url(#kg)" style="stroke:var(--gold)" stroke-opacity=".9" stroke-width="1.6" stroke-linejoin="round" fill-rule="evenodd" d="M9,0 0,11 0,26 2,28 4,46 8,51 14,56 16,56 28,68 43,89 43,96 41,103 39,105 39,108 30,118 26,125 17,134 8,138 5,141 4,144 4,186 7,189 16,189 22,184 24,184 38,175 53,162 56,161 65,150 68,143 72,140 78,149 92,165 104,175 119,184 128,187 131,191 131,293 128,295 117,295 114,298 114,309 115,310 115,327 117,329 131,329 133,331 133,588 131,590 120,590 116,593 115,618 116,621 120,623 129,623 131,625 131,662 135,666 162,666 165,664 165,625 167,623 178,623 182,620 183,617 183,599 181,592 178,590 166,590 164,588 166,586 176,585 199,585 201,584 201,574 203,572 209,572 211,574 211,584 212,585 259,585 261,584 264,580 264,539 263,537 255,537 246,541 237,550 235,555 233,556 224,540 219,535 210,531 209,529 212,527 215,527 222,522 230,514 235,504 237,505 238,509 245,518 256,524 264,523 265,514 265,480 264,477 260,473 217,473 211,475 210,486 205,489 202,487 201,478 198,474 165,474 163,472 163,331 165,329 178,329 182,327 183,325 182,297 179,294 168,294 166,292 166,194 171,191 189,187 207,179 225,166 230,161 235,153 255,172 276,187 282,190 290,187 292,180 294,178 294,162 292,160 291,143 287,141 272,126 267,117 255,102 255,97 260,83 271,67 280,57 294,48 294,5 288,0 286,2 281,2 265,10 259,14 250,24 240,32 224,49 218,43 210,31 193,17 179,9 169,5 153,2 151,0 126,0 124,2 108,5 100,8 82,18 79,22 72,26 69,31 60,39 43,23 41,19 28,8 14,0ZM92,68 98,61 104,59 115,50 124,46 134,44 144,44 156,47 177,60 189,74 209,107 209,118 207,125 200,131 175,143 166,145 148,145 139,143 130,138 123,132 111,117 91,80Z"/><path style="fill:var(--keyshade)" fill-opacity=".5" fill-rule="evenodd" d="M115,598 115,617 116,620 120,622 116,618 117,599ZM258,556 254,558 254,564 252,566 249,563 245,564 245,572 257,573 260,570ZM262,537 256,537 248,540 239,549 245,543 252,539 261,538 263,540 263,580 255,585 260,584 264,580 264,539ZM214,533 226,544 231,555 231,558 233,560 234,557 231,555 227,545 217,534ZM193,530 191,532 191,543 194,546ZM252,486 253,490 250,493 253,498 254,512 256,513 259,508 258,490 255,486ZM168,483 168,563 170,564 171,561 173,562 173,568 169,570 169,572 174,579 180,579 183,577 180,574 182,562 180,556 184,553 185,540 183,541 181,539 183,533 186,531 186,528 183,526 181,522 184,520 185,509 181,509 179,507 179,492 177,484ZM118,300 118,303 115,305 118,307 118,315 115,316 115,326 117,327 116,323 118,321 122,324 127,325 127,327 124,329 132,329 134,331 133,589 130,591 128,595 120,599 120,614 121,617 130,619 128,622 131,624 132,663 135,666 162,666 165,663 165,629 163,633 164,656 158,664 151,664 149,662 150,644 147,644 145,639 142,640 140,633 143,630 143,625 145,623 162,623 165,626 167,623 179,622 183,617 182,595 179,591 166,590 164,587 167,585 198,585 201,582 201,573 209,572 211,574 211,572 203,571 200,573 200,582 198,584 170,584 164,582 164,477 166,475 172,474 165,474 163,472 162,348 160,361 161,415 159,417 161,426 160,442 162,449 160,450 160,454 162,457 162,483 160,485 162,489 162,588 160,590 149,590 147,588 151,586 149,562 151,559 150,556 152,552 153,543 153,505 151,494 151,486 153,483 153,473 151,467 153,463 151,451 153,449 153,378 151,375 152,371 150,366 151,353 149,348 148,331 150,329 160,329 163,333 165,329 172,328 156,328 154,324 147,324 145,322 147,319 153,318 145,314 147,312 148,307 144,305 148,302 144,302 141,300ZM180,611 181,619 177,622 174,619ZM142,592 161,591 163,593 161,597 157,598 163,601 163,604 161,606 161,617 158,621 146,622 141,620 144,615 144,612 142,610 142,606 144,604 144,597 140,595ZM168,299 168,302 176,306 176,310 168,314 170,320 168,323 170,325 175,325 178,322 179,303 177,299ZM292,162 293,176 294,163ZM57,157 50,157 47,160 43,157 36,161 36,164 33,167 34,170 22,182 24,183 39,174 55,161ZM113,120 113,122 125,136 122,137 117,133 116,130 112,128 113,131 117,133 130,146 132,146 140,153 144,152 152,156 157,155 154,152 150,152 148,149 142,148 143,146 154,145 148,145 134,141 127,136ZM125,138 127,137 130,140 138,143 140,146 134,146ZM41,84 44,90 43,97 39,108 30,120 35,115 43,116 67,141 66,147 69,141 72,140 86,158 98,170 114,181 128,187 131,191 130,295 178,295 181,298 181,296 178,294 168,294 166,292 166,193 169,191 174,191 188,187 205,179 169,191 158,191 149,188 147,185 142,185 139,182 136,182 134,180 138,177 133,174 129,174 127,172 123,174 116,171 108,164 106,164 105,167 97,165 85,153 83,149 74,140 73,136 65,128 48,94ZM149,192 163,192 165,194 165,222 163,229 165,292 163,294 159,294 156,291 154,217 153,216 151,226 149,225 148,217 153,212 152,202 148,198 144,198 142,195 144,193ZM107,167 111,169 111,171 108,174 104,171ZM132,44 116,47 106,56 118,48ZM232,41 225,49 222,49 222,54 225,54 227,56 227,58 230,61 229,63 239,77 241,86 252,101 254,106 268,120 255,102 256,91 260,82 274,63 288,50 283,53 279,53 271,61 269,58 261,69 263,74 261,76 255,77 247,71 231,52 230,48 233,42ZM201,36 201,41 205,41 207,43 210,53 215,57 226,73 225,68 222,66 221,62 213,53 214,49 210,43ZM135,43 157,47 171,55 183,66 199,88 200,92 209,106 209,120 207,125 199,132 194,134 209,133 216,136 233,151 233,154 236,153 242,159 226,139 211,109 211,103 207,101 197,86 197,84 181,62 183,61 195,74 198,72 203,73 205,69 204,65 198,64 189,54 190,53 194,57 195,56 186,49 184,49 182,45 173,42 171,39 163,36 175,44 172,46 164,42 152,39 151,43 145,43 143,41 138,41 137,43ZM53,34 81,67 84,74 96,92 100,102 108,113 90,77 91,69 100,60 87,60 81,56 69,42 67,38 67,33 60,39 58,39ZM167,20 169,23 177,26 192,38 213,61 204,49 204,47 187,31 172,21ZM119,15 136,16 154,21 160,27 163,27 186,42 206,62 199,52 184,37 170,27 161,23 157,19 158,18 156,19 154,17 148,17 138,14ZM290,2 293,6 294,38 294,5ZM286,2 277,4 268,9 242,31 245,35 245,40 242,44 243,45 251,35 250,30 252,27 250,28 249,26 273,7ZM8,2 4,5 2,13 0,15 1,26 3,10ZM119,4 134,1 151,1 127,0Z"/><path style="fill:var(--b2)" fill-opacity=".55" fill-rule="evenodd" d="M134,621 131,623 132,661 136,666 148,666 148,664 144,664 142,662 141,653 138,651 138,635 141,623ZM135,595 130,595 121,600 121,614 123,617 131,617 139,614 135,610 139,605 139,601ZM163,590 165,601 168,603 167,610 169,614 163,618 162,622 170,622 176,616 178,608 182,607 182,599 179,592 176,592 176,594 173,595ZM257,559 254,569 255,570 259,568ZM171,515 169,517 169,529 171,523 174,521ZM255,493 254,504 255,511 257,511 258,498ZM161,370 161,385 163,385 163,371ZM135,328 134,532 137,533 134,535 134,589 145,591 142,580 144,579 144,565 146,563 143,561 143,557 148,556 148,508 142,505 142,494 140,491 140,477 142,475 146,477 146,474 141,471 140,465 142,402 144,403 145,415 147,414 146,391 144,389 145,386 140,382 141,377 144,376 144,371 141,368 144,365 144,349 142,351 140,350 139,337 146,333 147,328ZM144,518 145,524 143,526 141,523 142,519ZM178,308 175,315 171,318 171,324 175,324 177,322ZM119,302 119,320 121,322 128,324 136,324 142,321 140,319 130,319 126,317 128,313 140,314 144,310 135,308 139,304 136,304 132,300 125,300ZM131,186 132,290 133,291 136,288 136,284 138,283 139,288 135,294 142,294 145,290 144,285 147,284 149,286 149,270 152,268 155,289 154,244 153,267 151,268 149,260 149,247 147,245 148,239 146,237 148,231 147,221 144,219 145,215 143,205 138,197 138,194 140,192 146,190 142,190 140,186ZM140,253 142,254 141,269 139,268ZM53,158 46,162 26,179 27,180 42,169 44,169 52,162ZM211,111 209,122 201,132 208,132 216,135 231,148 232,147 225,139ZM45,92 40,107 36,113 43,115 67,140 71,139 71,137 60,122ZM279,56 277,56 275,60 268,66 266,73ZM229,45 225,52 240,77 247,92 254,100 256,89 263,77 256,78 251,76 230,52ZM65,36 60,41 77,60 87,76 90,78 90,69 96,62 88,61 81,57 68,42Z"/></svg><img class="key" id="keyImg" alt=""></div>
+<h1><span data-text="title">The Keys of</span> <em data-text="titleEm">Secret</em></h1>
+</div>
+<div class="main">
+<section class="board" aria-labelledby="bt">
+<div class="bh"><div><h2 id="bt" data-text="boardTitle">Joined the 799K Campaign</h2></div></div>
+<div class="nums" id="chart"></div>
+</section>
+<p class="note" data-text="note">Note: Data di-update H+1. Jika weekend, data di-update di hari Senin.</p>
+</div>
+</div>
+</div>
+<script src="config.js"></script>
+<script src="schema.js"></script>
+<script src="site.js"></script>
+</body></html>
