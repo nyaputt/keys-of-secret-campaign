@@ -142,23 +142,52 @@
       var m = k.slice(0, 7); M[m] = (M[m] || 0) + (+days[k] || 0);
     });
     var ks = Object.keys(M).sort();
+    if (val("showMonths") !== "all" && ks.length > 1) ks = ks.slice(-1);   // default: hanya bulan terbaru
     var base = ks.length <= 1 ? 170 : ks.length == 2 ? 120 : ks.length == 3 ? 96 : 76;
     c.style.setProperty("--nf", Math.round(base * num("size_number", 40, 160) / 100) + "px");
     c.innerHTML = ks.length
       ? ks.map(function (k) { return '<div class="n">' + CROWN + "<b>" + esc(fmt(M[k])) + "</b><span>" + esc(label(k)) + "</span></div>"; }).join("")
       : '<div class="empty">' + esc(val("emptyText")) + "</div>";
+    shrink();
+  }
+  // angka yang terlalu lebar (mis. di HP) dikecilkan sampai muat di papan
+  function shrink() {
+    var c = document.getElementById("chart"); if (!c) return;
+    c.querySelectorAll(".n b").forEach(function (b) {
+      b.style.fontSize = "";
+      var room = c.clientWidth - 8, w = b.scrollWidth;
+      if (room > 0 && w > room) b.style.fontSize = (parseFloat(getComputedStyle(b).fontSize) * room / w).toFixed(1) + "px";
+    });
   }
 
-  /* ---------- kanvas 1920x810 diskalakan pas layar + ornamen bunga ---------- */
-  var W = 1920, H = 810;
-  function fit() { root.style.setProperty("--s", Math.min(innerWidth / W, innerHeight / H)); }
-  function layout() {
-    var SH = floralRatio.r || 2.77, wT = Math.min(300, Math.max(120, W * .22));
-    var n = Math.max(1, Math.round(H / (SH * wT))), w = H / (n * SH);
-    root.style.setProperty("--fl-ratio", "1/" + SH);
-    document.querySelectorAll(".fc").forEach(function (c) { c.style.width = w + "px"; if (c.children.length != n) c.innerHTML = new Array(n + 1).join("<i></i>"); });
+  /* ---------- penuh layar + skala isi (--k) + ornamen bunga ---------- */
+  var mobile = false;
+  function fit() {
+    var W = innerWidth, H = innerHeight;
+    mobile = W < 900 || W / H < 1.15;
+    var k = mobile ? Math.min(.95, Math.max(.5, W / 640)) : Math.min(W / 1780, H / 780);
+    root.style.setProperty("--k", k.toFixed(4));
+    if (document.body) document.body.classList.toggle("mobile", mobile);
+    layout(); shrink();
   }
-  var tm; addEventListener("resize", function () { clearTimeout(tm); tm = setTimeout(fit, 50); });
+  function layout() {
+    var st = document.getElementById("stage"); if (!st) return;
+    var W = innerWidth, Hs = Math.max(st.offsetHeight, innerHeight), SH = floralRatio.r || 2.77, n, w;
+    if (mobile) { w = Math.max(44, W * .15); n = Math.ceil(Hs / (SH * w)); }
+    else {
+      var wT = Math.min(300, Math.max(110, W * .152));
+      n = Math.max(1, Math.round(Hs / (SH * wT))); w = Hs / (n * SH);
+      if (w > wT * 1.15) { w = wT; n = Math.ceil(Hs / (SH * w)); }
+    }
+    root.style.setProperty("--fl-ratio", "1/" + SH);
+    root.style.setProperty("--fcw", w.toFixed(1) + "px");
+    document.querySelectorAll(".fc").forEach(function (c) { if (c.children.length != n) c.innerHTML = new Array(n + 1).join("<i></i>"); });
+  }
+  var tm; addEventListener("resize", function () { clearTimeout(tm); tm = setTimeout(fit, 60); });
+  if (window.ResizeObserver) document.addEventListener("DOMContentLoaded", function () {
+    var st = document.getElementById("stage"), lastH = 0;
+    if (st) new ResizeObserver(function () { if (Math.abs(st.offsetHeight - lastH) > 2) { lastH = st.offsetHeight; layout(); } }).observe(st);
+  });
 
   /* ---------- ambil data ---------- */
   function use(j, fromNet) {
@@ -208,6 +237,8 @@
     theme = e.data.theme || {}; days = e.data.days || {}; lastJson = "";
     applyTheme();
   });
+
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { shrink(); });
 
   /* ---------- mulai ---------- */
   fit();

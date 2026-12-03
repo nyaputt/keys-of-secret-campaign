@@ -12,6 +12,7 @@ window.KOS_SCHEMA = [
     { key: "note",       label: "Catatan di bawah papan", type: "textarea", def: "Note: Data di-update H+1. Jika weekend, data di-update di hari Senin." },
     { key: "emptyText",  label: "Teks kalau belum ada angka", type: "text", def: "Belum ada data." },
     { key: "monthLang",  label: "Bahasa nama bulan", type: "select", def: "en", options: [["en", "Inggris (MAY 2026)"], ["id", "Indonesia (MEI 2026)"]] },
+    { key: "showMonths", label: "Bulan yang ditampilkan di papan", type: "select", def: "latest", options: [["latest", "Hanya bulan terbaru"], ["all", "Semua bulan berjajar"]] },
     { key: "numberFormat", label: "Format angka", type: "select", def: "en", options: [["en", "1,234 (koma)"], ["id", "1.234 (titik)"]] }
   ]},
   { group: "Warna", items: [
